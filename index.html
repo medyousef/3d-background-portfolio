@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D Background Artist</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="content.js"></script>
+<script defer src="site.js"></script>
+<body>
+<header id="top">
+<button id="cover" aria-label="Enlarge featured artwork"></button>
+<nav><a href="#top" class="logo" aria-label="Home"><svg viewBox="0 0 44 48" width="42" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2 42 13.5V35L22 46 2 35V13.5Z M2 13.5 22 25 42 13.5M22 25V46M12 40V19L32 8M12 8 32 19V40"/></svg></a>
+<a href="#work">Work</a><a href="#about">About</a><a href="#cv">CV</a><a href="#contact">Contact <span>↗</span></a></nav>
+<div class="intro"><div><h1></h1><div class="job"></div></div>
+<div class="controls"><output></output><button aria-label="Previous slide"></button><button aria-label="Next slide"></button></div></div>
+</header>
+<main>
+<section id="work"><div class="heading"><h2>Selected Work</h2>
+<div class="switch"><button aria-label="Grid view" aria-pressed="true"><svg viewBox="0 0 20 20"><path d="M1 1h8v8H1zM11 1h8v8h-8zM1 11h8v8H1zM11 11h8v8h-8z"/></svg></button>
+<button aria-label="Single column view" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M0 2h20v7H0zM0 11h20v7H0z"/></svg></button></div></div>
+<div id="grid"></div></section>
+<section id="about"><h2>About</h2><div id="bio"></div></section>
+<section id="cv"><div><h2>CV</h2><button onclick="window.print()">Print CV ↗</button><div id="pdf"></div></div><div id="resume"></div></section>
+<section id="contact"><h2>Contact</h2><div id="links"></div></section>
+<footer><a href="#top">Back to top ↑</a></footer>
+</main>
+<dialog aria-label="Artwork viewer"><div class="bar"><output aria-live="polite"></output><a target="_blank" rel="noopener">Original ↗</a><button aria-label="Close">×</button></div>
+<div class="stage"><button aria-label="Previous artwork"></button><img alt=""><button aria-label="Next artwork"></button></div>
+<div id="details"></div></dialog>
+</body></html>

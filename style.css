@@ -1,0 +1,99 @@
+*{box-sizing:border-box}
+:root{--gold:#e2bd82;--pad:5vw;color-scheme:dark}
+body{margin:0;background:#101112;color:#faf7ef;font:16px/1.5 Arial,sans-serif}
+button,a{color:inherit;background:none;border:0;padding:0;font:inherit;text-decoration:none;cursor:pointer}
+a:hover,button:hover{color:var(--gold)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+header{height:clamp(490px,72svh,910px);position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:0 var(--pad) 4.3vw;isolation:isolate}
+#cover,#cover:after{position:absolute;inset:0;width:100%;height:100%;z-index:-1;cursor:zoom-in}
+#cover:after{content:'';z-index:1;background:linear-gradient(#05070a99,transparent 28%,transparent 52%,#08090acc),linear-gradient(40deg,#08080888,transparent 46%)}
+img{width:100%;height:100%;object-fit:cover;display:block}
+nav,.intro,.controls,.heading,.switch,.bar,.stage,output{display:flex;align-items:center}
+nav{height:102px;gap:3vw;font-size:15px}
+.logo,.bar output{margin-right:auto}
+nav a:nth-child(2){position:relative}
+nav a:nth-child(2):after{content:'';position:absolute;bottom:-7px;left:0;right:0;height:2px;background:var(--gold)}
+nav span{color:var(--gold);margin-left:4px}
+.intro,.heading{justify-content:space-between}
+.intro{align-items:end;pointer-events:none}
+h1,h2{font:normal clamp(38px,3.5vw,68px)/1.05 Georgia,serif;letter-spacing:-.028em;margin:0}
+h1{font-size:clamp(60px,6.8vw,145px);margin-left:-.028em}
+.job,h3{font-size:13px;text-transform:uppercase;letter-spacing:.2em;color:var(--gold);font-weight:500}
+.job{margin-top:21px;display:flex;align-items:center;gap:16px}
+.job:before,output i{content:'';width:46px;height:1px;background:currentColor}
+.controls{gap:12px;pointer-events:auto}
+output{font-size:13px;gap:14px;letter-spacing:.1em;margin-right:15px;font-variant-numeric:tabular-nums}
+output i{background:#ffffff88;width:66px}
+.controls button,.stage button{display:grid;place-items:center;border-radius:50%;border:1px solid #fff9;width:48px;height:48px;flex:none;background:#1112}
+.controls button:hover,.stage button:hover{background:#111a}
+svg{display:block}
+button svg{width:22px}
+.controls button:first-of-type,.stage button:first-child{transform:rotate(180deg)}
+main{padding:0 var(--pad)}
+section{padding:70px 0;border-bottom:1px solid #ffffff25;display:grid;grid-template-columns:35% auto}
+#work{display:block;padding-top:clamp(36px,3.6vw,78px)}
+.heading{margin-bottom:30px}
+.switch{gap:10px}
+.switch button{color:#898989;padding:8px}
+.switch svg{fill:currentColor;width:19px}
+.switch [aria-pressed=true],.switch button:hover{color:var(--gold)}
+#grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5vw}
+#grid button{overflow:hidden;aspect-ratio:16/9;width:100%;cursor:zoom-in}
+#grid .wide,#grid.single button{grid-column:1/-1}
+#grid .wide{aspect-ratio:2.25}
+#grid .portrait{aspect-ratio:4/5}
+#grid.single button{aspect-ratio:auto}
+#grid img{transition:transform .4s}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){#grid button:hover img{transform:scale(1.025)}}
+h3{margin:0 0 6px;font-size:11px}
+p{white-space:pre-line;margin:0 0 25px;color:#cbcaca}
+#links a,#cv button,#pdf{display:block;margin-top:16px}
+#pdf{color:#aaa;font-size:14px}
+footer{text-align:right;padding:30px 0}
+dialog{background:#101112;color:inherit;border:none;margin:0;padding:0;width:100%;height:100%;max-width:none;max-height:none}
+body:has(dialog[open]){overflow:hidden}
+.bar{height:64px;padding:0 3vw;gap:26px;font-size:14px}
+.bar button{font-size:32px}
+.stage{height:73svh;justify-content:space-between;padding:0 2vw}
+.stage img{object-fit:contain;width:calc(100% - 110px)}
+#details{padding:32px var(--pad);display:grid;grid-template-columns:repeat(5,1fr);gap:25px}
+#details h2{font-size:30px}
+@media(max-width:700px){
+header{height:70svh;min-height:450px;padding-bottom:30px}
+nav{height:76px;font-size:14px;gap:5vw}
+.logo svg{width:32px}
+.intro{display:block}
+h1{font-size:12vw}
+.job{font-size:10px;margin-top:14px}
+.controls{margin-top:26px;gap:9px}
+.controls button,.stage button{width:40px;height:40px}
+output{font-size:11px}
+section,#details{display:block;padding-block:40px}
+h2{font-size:34px}
+section>h2,#cv h2,#details h2,#pdf{margin-bottom:24px}
+.heading{margin-bottom:22px}
+.switch{gap:3px}
+#grid{gap:10px}
+#grid button:not(.portrait){grid-column:1/-1;aspect-ratio:auto}
+.stage{height:auto;flex-wrap:wrap;gap:14px;justify-content:center}
+.stage img{order:-1;width:100%;height:60svh}
+}
+@media print{
+:root{color-scheme:light}
+body,header,section,#links a,p,h3,.job{color:black;background:white}
+nav,#cover,.controls,#work,#pdf,#cv button,footer,dialog,.job:before{display:none}
+header,main,section,.intro{display:block;height:auto;min-height:0;padding:0}
+section{border-top:1px solid #aaa;margin-top:18px;padding-top:12px}
+h1{font-size:32pt}h2{font-size:20pt;margin-bottom:12px!important}
+p,#links a{margin:4px 0 12px}
+#resume>div{break-inside:avoid}
+#links a[href^=http]:after{content:'  ' attr(href)}
+}
+#grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#grid button{min-width:0}
+#grid .wide img{object-position:center}
+@media(min-width:701px){
+#grid:not(.single) .tall{grid-row:span 2;aspect-ratio:auto;position:relative}
+#grid:not(.single) .tall img{position:absolute;inset:0}
+}
+@media(max-width:700px){#grid .tall{grid-column:1/-1}}
