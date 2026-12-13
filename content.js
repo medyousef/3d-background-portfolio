@@ -3,7 +3,7 @@
 const artist = {
  name: 'Primo', role: '3D Background Artist',
  bio: '[Short Bio]', location: '[Location]', availability: '[Availability]',
- email: '[Email Address]', links: '[Professional Links]',
+ email: '[Email Address]', links: [{label: 'Instagram @primoyearzero', url: 'https://www.instagram.com/primoyearzero/'}],
  pdf: '', // Add a local filename to activate the download
  cv: {
    Experience: '[Experience]',
