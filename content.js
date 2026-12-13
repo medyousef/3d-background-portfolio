@@ -1,7 +1,7 @@
 // Edit here, then refresh index.html. Use plain text. Empty strings hide optional fields.
 // links example format: [{label: 'Portfolio', url: 'https://...'}]
 const artist = {
- name: '[Artist Name]', role: '3D Background Artist',
+ name: 'Primo', role: '3D Background Artist',
  bio: '[Short Bio]', location: '[Location]', availability: '[Availability]',
  email: '[Email Address]', links: '[Professional Links]',
  pdf: '', // Add a local filename to activate the download
@@ -27,9 +27,9 @@ const projects = [
     software: '[Software Used]',
     credits: '[Collaborator Credits, if applicable]',
     images: [
-      {file:'fabd3af3-63e8-4a96-a0bc-91d2142b725b.jpeg', alt:'Tiled roofs above a stone bridge at sunset', preview:true, hero:true},
+      {file:'fabd3af3-63e8-4a96-a0bc-91d2142b725b.jpeg', alt:'Tiled roofs above a stone bridge at sunset', preview:true, hero:true, opening:true, compare:'sunset'},
       {file:'982b11ae-25df-4f8e-bcec-b2256008b8e0.jpeg', alt:'Moonlit avenue between layered rooftops', preview:true, hero:true},
-      {file:'896356c6-7f8e-46d8-9586-2bf09f276a35.jpeg', alt:'Stone bridge and pavilion at night', preview:true},
+      {file:'896356c6-7f8e-46d8-9586-2bf09f276a35.jpeg', alt:'Stone bridge and pavilion at night', preview:true, compare:'night'},
       {file:'ec7c061c-5be5-4382-af71-2c83792983aa.jpeg', alt:'Lanterns hanging above a narrow street', preview:true},
     ]
   },
@@ -50,7 +50,7 @@ const projects = [
     software: '[Software Used]',
     credits: '[Collaborator Credits, if applicable]',
     images: [
-      {file:'1da7a580-b412-4e9e-bd21-f8ecd652df73.jpeg', alt:'Golden armillary sphere and a traveler in a vaulted hall', preview:true, hero:true, opening:true},
+      {file:'1da7a580-b412-4e9e-bd21-f8ecd652df73.jpeg', alt:'Golden armillary sphere and a traveler in a vaulted hall', preview:true, hero:true},
       {file:'3ac146ae-2ed8-4def-9789-5e7e00a9b6b9.jpeg', alt:'Balcony view over the sunlit hall', preview:true},
     ]
   },

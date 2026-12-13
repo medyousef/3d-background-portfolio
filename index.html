@@ -9,15 +9,20 @@
 <body>
 <header id="top">
 <button id="cover" aria-label="Enlarge featured artwork"></button>
-<nav><a href="#top" class="logo" aria-label="Home"><svg viewBox="0 0 44 48" width="42" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2 42 13.5V35L22 46 2 35V13.5Z M2 13.5 22 25 42 13.5M22 25V46M12 40V19L32 8M12 8 32 19V40"/></svg></a>
-<a href="#work">Work</a><a href="#about">About</a><a href="#cv">CV</a><a href="#contact">Contact <span>↗</span></a></nav>
-<div class="intro"><div><h1></h1><div class="job"></div></div>
-<div class="controls"><output></output><button aria-label="Previous slide"></button><button aria-label="Next slide"></button></div></div>
+<nav><a href="#top" class="logo" aria-label="Home"><svg viewBox="0 0 52 36" width="48" fill="currentColor"><path d="M0 36 12 0H24L12 36ZM17 36 29 0H41L29 36ZM34 36 46 0H52L40 36Z"/></svg></a>
+<div class="menu"><a href="#work">Work</a><a href="#about">About</a><a href="#cv">CV</a></div><a class="contact" href="#contact">Contact ↗</a></nav>
+<div class="intro"><h1></h1><div class="job"></div></div>
+<div class="deck"><a href="#work" class="explore"><span>↓</span>Explore work</a>
+<div id="strip" aria-label="Featured artwork"></div>
+<div class="controls"><output aria-live="polite"></output><button aria-label="Previous slide"></button><button aria-label="Next slide"></button></div></div>
 </header>
 <main>
 <section id="work"><div class="heading"><h2>Selected Work</h2>
 <div class="switch"><button aria-label="Grid view" aria-pressed="true"><svg viewBox="0 0 20 20"><path d="M1 1h8v8H1zM11 1h8v8h-8zM1 11h8v8H1zM11 11h8v8h-8z"/></svg></button>
 <button aria-label="Single column view" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M0 2h20v7H0zM0 11h20v7H0z"/></svg></button></div></div>
+<div id="compare" hidden>
+<div class="split"><div class="handle">‹ ›</div><input type="range" min="0" max="100" value="55" aria-label="Sunset and night comparison"></div>
+<div class="legend"><button>Sunset ↗</button><span>Drag to compare</span><button>Night ↗</button></div></div>
 <div id="grid"></div></section>
 <section id="about"><h2>About</h2><div id="bio"></div></section>
 <section id="cv"><div><h2>CV</h2><button onclick="window.print()">Print CV ↗</button><div id="pdf"></div></div><div id="resume"></div></section>
