@@ -1,36 +1,138 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0a09">
 <title>3D Background Artist</title>
 <link rel="icon" type="image/jpeg" sizes="150x150" href="favicon.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="style.css">
 <script defer src="content.js"></script>
 <script defer src="site.js"></script>
-<body>
-<header id="top">
-<button id="cover" aria-label="Enlarge featured artwork"></button>
-<nav><a href="#top" class="logo" aria-label="Home"><svg viewBox="0 0 52 36" width="48" fill="currentColor"><path d="M0 36 12 0H24L12 36ZM17 36 29 0H41L29 36ZM34 36 46 0H52L40 36Z"/></svg></a>
-<div class="menu"><a href="#work">Work</a><a href="#about">About</a><a href="#cv">CV</a></div><a class="contact" href="#contact">Contact ↗</a></nav>
-<div class="intro"><h1></h1><div class="job"></div></div>
-<div class="deck"><a href="#work" class="explore"><span>↓</span>Explore work</a>
-<div id="strip" aria-label="Featured artwork"></div>
-<div class="controls"><output aria-live="polite"></output><button aria-label="Previous slide"></button><button aria-label="Next slide"></button></div></div>
+</head>
+<body class="loading">
+
+<div class="curtain" aria-hidden="true">
+  <div class="curtain-id"><img class="curtain-avatar" src="favicon.jpg" alt=""><div class="curtain-name"></div></div>
+  <div class="curtain-count">000</div>
+</div>
+<div class="grain" aria-hidden="true"></div>
+<div class="progressbar" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"><span>View</span></div>
+
+<nav class="nav">
+  <a href="#top" class="brand" aria-label="Home"><span class="brand-dot"></span><span class="brand-name"></span></a>
+  <div class="nav-links">
+    <a href="#work"><i>01</i>Work</a>
+    <a href="#study" class="study-link"><i>02</i>Light</a>
+    <a href="#about"><i>03</i>About</a>
+    <a href="#cv"><i>04</i>CV</a>
+  </div>
+  <a href="#contact" class="pill">Contact <span class="pill-arrow">↗</span></a>
+</nav>
+
+<header id="top" class="hero">
+  <div id="cover" role="button" tabindex="0" aria-label="Open featured artwork">
+    <canvas aria-hidden="true"></canvas>
+    <div class="fallback"></div>
+  </div>
+  <div class="hero-shade" aria-hidden="true"></div>
+
+  <div class="hero-meta">
+    <span class="role"></span>
+    <span class="scene"><b class="scene-num">01</b><span class="scene-alt"></span></span>
+  </div>
+
+  <h1 class="title" aria-label=""></h1>
+
+  <div class="hero-foot">
+    <a href="#work" class="cue"><span class="cue-line"></span>Scroll to explore</a>
+    <div id="strip" role="group" aria-label="Featured artwork"></div>
+    <div class="hero-ctrl">
+      <output aria-live="polite"></output>
+      <button class="round" aria-label="Previous slide"></button>
+      <button class="round" aria-label="Next slide"></button>
+    </div>
+  </div>
 </header>
+
 <main>
-<section id="work"><div class="heading"><h2>Selected Work</h2>
-<div class="switch"><button aria-label="Grid view" aria-pressed="true"><svg viewBox="0 0 20 20"><path d="M1 1h8v8H1zM11 1h8v8h-8zM1 11h8v8H1zM11 11h8v8h-8z"/></svg></button>
-<button aria-label="Single column view" aria-pressed="false"><svg viewBox="0 0 20 20"><path d="M0 2h20v7H0zM0 11h20v7H0z"/></svg></button></div></div>
-<div id="compare" hidden>
-<div class="split"><div class="handle">‹ ›</div><input type="range" min="0" max="100" value="55" aria-label="Sunset and night comparison"></div>
-<div class="legend"><button>Sunset ↗</button><span>Drag to compare</span><button>Night ↗</button></div></div>
-<div id="grid"></div></section>
-<section id="about"><h2>About</h2><div id="bio"></div></section>
-<section id="cv"><div><h2>CV</h2><button onclick="window.print()">Print CV ↗</button><div id="pdf"></div></div><div id="resume"></div></section>
-<section id="contact"><h2>Contact</h2><div id="links"></div></section>
-<footer><a href="#top">Back to top ↑</a></footer>
+  <section id="work">
+    <div class="sec-head">
+      <span class="sec-num">(01)</span>
+      <h2 class="reveal-text">Selected <em>worlds</em></h2>
+      <p class="sec-meta"></p>
+    </div>
+    <div id="grid"></div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-track"></div></div>
+
+  <section id="study" hidden>
+    <div class="sec-head">
+      <span class="sec-num">(02)</span>
+      <h2 class="reveal-text">Light <em>study</em></h2>
+      <p class="sec-meta">Same place, two moods. Drag across the frame.</p>
+    </div>
+    <div class="split">
+      <span class="tag tag-a">Sunset</span><span class="tag tag-b">Night</span>
+      <div class="handle"><span>‹</span><span>›</span></div>
+      <input type="range" min="0" max="100" value="50" step="0.1" aria-label="Sunset and night comparison">
+    </div>
+    <div class="legend"><button>Open sunset ↗</button><button>Open night ↗</button></div>
+  </section>
+
+  <section id="about">
+    <div class="sec-head">
+      <span class="sec-num">(03)</span>
+      <h2 class="reveal-text">About</h2>
+    </div>
+    <div class="about-body">
+      <p class="statement"></p>
+      <dl class="facts"></dl>
+    </div>
+  </section>
+
+  <section id="cv">
+    <div class="sec-head">
+      <span class="sec-num">(04)</span>
+      <h2 class="reveal-text">Curriculum <em>vitae</em></h2>
+      <div class="cv-actions"><button class="ghost" onclick="window.print()">Print CV ↗</button><span id="pdf"></span></div>
+    </div>
+    <div id="resume"></div>
+  </section>
+
+  <section id="contact">
+    <span class="sec-num">(05)</span>
+    <h2 class="huge"><span>Let’s build</span><span><em>new worlds</em></span><span>together.</span></h2>
+    <a class="mail" id="mail"></a>
+    <div id="links"></div>
+  </section>
+
+  <footer>
+    <span class="foot-name"></span>
+    <span class="foot-year"></span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
 </main>
-<dialog aria-label="Artwork viewer"><div class="bar"><output aria-live="polite"></output><a target="_blank" rel="noopener">Original ↗</a><button aria-label="Close">×</button></div>
-<div class="stage"><button aria-label="Previous artwork"></button><img alt=""><button aria-label="Next artwork"></button></div>
-<div id="details"></div></dialog>
-</body></html>
+
+<dialog class="viewer" aria-label="Artwork viewer">
+  <div class="v-bar">
+    <output aria-live="polite"></output>
+    <span class="v-title"></span>
+    <a class="v-orig" target="_blank" rel="noopener">Original ↗</a>
+    <button class="v-close" aria-label="Close">Close <span>×</span></button>
+  </div>
+  <div class="v-stage">
+    <button class="round v-prev" aria-label="Previous artwork"></button>
+    <img alt="">
+    <button class="round v-next" aria-label="Next artwork"></button>
+  </div>
+  <div class="v-rail"></div>
+  <div id="details"></div>
+</dialog>
+</body>
+</html>
